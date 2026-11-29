@@ -1,0 +1,55 @@
+Both tasks drive the robot with your own odometry instead of the keyboard. Each has its own node, `student/square_node.py` and `student/goto_node.py`. They take the topic names, the kinematics and the odometry of your drive node from tasks 1 to 4 and only replace the keyboard by a controller in `command()`; `self.pose` holds $`(x, y, \phi)`$ of your odometry. Set `ROBOT` at the top of the file to `"diff"` or `"mecanum"`. Use $`\operatorname{wrap}(\alpha) = \operatorname{atan2}(\sin\alpha, \cos\alpha)`$ to keep angles in $`(-\pi, \pi]`$.
+
+Start the matching simulator and the node instead of your drive node, for example:
+
+```bash
+ros2 run ohm_odometry square_node.py
+```
+
+## E1: drive a square by odometry
+
+TODO E1a and E1b in `square_node.py`. Side length $`a = 1\,\mathrm{m}`$. Store the pose $`(x_s, y_s, \phi_s)`$ at the start of every side and every corner.
+
+- **Differential drive.** Side: $`v = 0.2\,\mathrm{m/s}`$, $`\omega = 0`$, until
+
+  ```math
+  d = \sqrt{(x - x_s)^2 + (y - y_s)^2} \;\ge\; a . \tag{2}
+  ```
+
+  Corner: $`v = 0`$, $`\omega = 0.5\,\mathrm{rad/s}`$, until $`\left|\operatorname{wrap}(\phi - \phi_s)\right| \ge \pi/2`$. Four sides, four corners.
+- **Mecanum drive.** The robot needs no corners. Drive the four sides with
+
+  ```math
+  (v_x, v_y) = (0.2, 0),\quad (0, 0.2),\quad (-0.2, 0),\quad (0, -0.2)\ \mathrm{m/s},
+  ```
+
+  each until [eq. (2)](#e1-drive-a-square-by-odometry) holds.
+
+How far from its start does the robot end, measured with the true pose? Where does the error come from?
+
+## E2: drive to a point
+
+TODO E2a to E2c in `goto_node.py`. Goal $`\mathbf g = (x_g, y_g)`$, here 2 m in front of and 1 m to the left of the start. Error in the hall:
+
+```math
+\Delta x = x_g - x, \qquad \Delta y = y_g - y, \qquad \rho = \sqrt{\Delta x^2 + \Delta y^2}. \tag{3}
+```
+
+Stop when $`\rho < 0.05\,\mathrm{m}`$.
+
+- **Differential drive.** Angle between the heading and the direction to the goal:
+
+  ```math
+  \alpha = \operatorname{wrap}\!\big(\operatorname{atan2}(\Delta y, \Delta x) - \phi\big), \qquad v = k_\rho\,\rho\cos\alpha, \qquad \omega = k_\alpha\,\alpha, \tag{4}
+  ```
+
+  with $`k_\rho = 0.5\,\mathrm{s^{-1}}`$, $`k_\alpha = 1.5\,\mathrm{s^{-1}}`$ and $`v`$ limited to $`0.3\,\mathrm{m/s}`$. The factor $`\cos\alpha`$ slows the robot down while it still points away from the goal.
+- **Mecanum drive.** Rotate the error into the frame of the robot with $`\mathbf R^{-1} = \mathbf R^{\mathsf T}`$ (script 1.1.6) and drive straight at the goal:
+
+  ```math
+  \begin{pmatrix} e_x \\ e_y \end{pmatrix} = \mathbf R(\phi)^{\mathsf T} \begin{pmatrix} \Delta x \\ \Delta y \end{pmatrix}, \qquad v_x = k_\rho\,e_x, \qquad v_y = k_\rho\,e_y, \qquad \omega = 0 . \tag{5}
+  ```
+
+  Limit $`\sqrt{v_x^2 + v_y^2}`$ to $`0.3\,\mathrm{m/s}`$ by scaling both components.
+
+Compare the paths of both robots to the same goal.
