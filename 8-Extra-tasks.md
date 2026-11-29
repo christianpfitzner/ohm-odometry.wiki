@@ -40,7 +40,7 @@ Stop when $`\rho < 0.05\,\mathrm{m}`$.
   with $`k_\rho = 0.5\,\mathrm{s^{-1}}`$, $`k_\alpha = 1.5\,\mathrm{s^{-1}}`$ and $`v`$ limited to $`0.3\,\mathrm{m/s}`$. The factor $`\cos\alpha`$ slows the robot down while it still points away from the goal.
 - **Mecanum drive.** Rotate the error into the frame of the robot with $`\mathbf R^{-1} = \mathbf R^{\mathsf T}`$ (script 1.1.6) and drive straight at the goal:
 
-  $$\begin{pmatrix} e_x \\\ e_y \end{pmatrix} = \mathbf R(\phi)^{\mathsf T} \begin{pmatrix} \Delta x \\\ \Delta y \end{pmatrix}, \qquad v_x = k_\rho\\,e_x, \qquad v_y = k_\rho\\,e_y, \qquad \omega = 0 . \tag{5}$$
+  $$\begin{pmatrix} e_x \\\\ e_y \end{pmatrix} = \mathbf R(\phi)^{\mathsf T} \begin{pmatrix} \Delta x \\\\ \Delta y \end{pmatrix}, \qquad v_x = k_\rho\\,e_x, \qquad v_y = k_\rho\\,e_y, \qquad \omega = 0 . \tag{5}$$
 
   Limit $`\sqrt{v_x^2 + v_y^2}`$ to $`0.3\,\mathrm{m/s}`$ by scaling both components.
 
