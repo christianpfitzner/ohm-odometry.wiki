@@ -8,7 +8,7 @@ The mecanum robot also moves sideways. Its displacement $`(v_x\,\Delta t,\; v_y\
 
 For $`v_y = 0`$ this is the step of task 2. (The exact step along the arc is shorter by the factor $`\sin(\Delta\phi/2)/(\Delta\phi/2)`$. At 50 steps per second that factor differs from 1 by less than $`10^{-4}`$.)
 
-> ✏️ **TODO 4: odometry step** &nbsp; 💡 `python3 hint.py mecanum 4`
+> ✏️ **TODO 4: odometry step** &nbsp; 📄 [`student/mecanum_drive_node.py`, line 56](https://github.com/christianpfitzner/ohm-odometry/blob/master/student/mecanum_drive_node.py#L56) &nbsp; 💡 `python3 hint.py mecanum 4`
 >
 > `odometry_step(x, y, phi, vx, vy, omega, dt)`: multiply out eq. (1) and write the three lines for $`x`$, $`y`$ and $`\phi`$.
 
