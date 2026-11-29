@@ -15,7 +15,7 @@ ros2 launch ohm_odometry diff.launch.py
 > With the speeds $`v_l, v_r`$ at which the left and the right wheel roll, and the track $`b`$:
 >
 > ```math
-> v = \frac{v_r + v_l}{2}, \qquad \omega = \frac{v_r - v_l}{b} \qquad\Rightarrow\qquad v_l = v - \omega\,\frac b2, \qquad v_r = v + \omega\,\frac b2 . \tag{1.30}
+> v = \frac{v_r + v_l}{2}, \qquad \omega = \frac{v_r - v_l}{b} \qquad\Rightarrow\qquad v_l = v - \omega\,\frac b2, \qquad v_r = v + \omega\,\frac b2 . \qquad\qquad (1.30)
 > ```
 
 > ✏️ **TODO 1** &nbsp; 💡 `python3 hint.py diff 1`

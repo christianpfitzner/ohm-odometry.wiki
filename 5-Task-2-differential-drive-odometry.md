@@ -7,19 +7,19 @@ Each encoder message is one step of $`\Delta t`$ seconds. Your forward kinematic
 > Distance of the wheels and of the kinematic centre:
 >
 > ```math
-> \Delta s_l = v_l\,\Delta t, \qquad \Delta s_r = v_r\,\Delta t, \qquad \Delta s_k = \frac{\Delta s_l + \Delta s_r}{2}. \tag{1.27}
+> \Delta s_l = v_l\,\Delta t, \qquad \Delta s_r = v_r\,\Delta t, \qquad \Delta s_k = \frac{\Delta s_l + \Delta s_r}{2}. \qquad\qquad (1.27)
 > ```
 >
 > Radius of the arc and change of the heading:
 >
 > ```math
-> r = \frac b2 \cdot \frac{\Delta s_r + \Delta s_l}{\Delta s_r - \Delta s_l}, \qquad \Delta\phi = \frac{\Delta s_r - \Delta s_l}{b}. \tag{1.28}
+> r = \frac b2 \cdot \frac{\Delta s_r + \Delta s_l}{\Delta s_r - \Delta s_l}, \qquad \Delta\phi = \frac{\Delta s_r - \Delta s_l}{b}. \qquad\qquad (1.28)
 > ```
 >
 > Pose update, with $`\phi_0`$ the heading before the step:
 >
 > ```math
-> \Delta s = 2r\sin\!\Big(\frac{\Delta\phi}{2}\Big), \qquad \Delta x = \Delta s\cos\!\Big(\frac{\Delta\phi}{2} + \phi_0\Big), \qquad \Delta y = \Delta s\sin\!\Big(\frac{\Delta\phi}{2} + \phi_0\Big). \tag{1.29}
+> \Delta s = 2r\sin\!\Big(\frac{\Delta\phi}{2}\Big), \qquad \Delta x = \Delta s\cos\!\Big(\frac{\Delta\phi}{2} + \phi_0\Big), \qquad \Delta y = \Delta s\sin\!\Big(\frac{\Delta\phi}{2} + \phi_0\Big). \qquad\qquad (1.29)
 > ```
 
 > ✏️ **TODO 4: odometry step** &nbsp; 💡 `python3 hint.py diff 4`

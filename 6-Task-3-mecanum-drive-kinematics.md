@@ -21,11 +21,11 @@ TODO 1, the topic names, is the same as in task 1 (hints: `python3 hint.py mecan
 > Wheels $`\omega_0`$ front left, $`\omega_1`$ front right, $`\omega_2`$ rear left, $`\omega_3`$ rear right, wheel radius $`r`$, half distances $`l_x, l_y`$ (`R`, `LX`, `LY` in the code).
 >
 > ```math
-> \begin{pmatrix}\omega_0\\ \omega_1\\ \omega_2\\ \omega_3\end{pmatrix} = \frac 1r \begin{pmatrix} 1 & -1 & -(l_x + l_y)\\ -1 & -1 & -(l_x + l_y)\\ 1 & 1 & -(l_x + l_y)\\ -1 & 1 & -(l_x + l_y) \end{pmatrix} \begin{pmatrix} v_x\\ v_y\\ \omega \end{pmatrix} \tag{1.39}
+> \begin{pmatrix}\omega_0\\ \omega_1\\ \omega_2\\ \omega_3\end{pmatrix} = \frac 1r \begin{pmatrix} 1 & -1 & -(l_x + l_y)\\ -1 & -1 & -(l_x + l_y)\\ 1 & 1 & -(l_x + l_y)\\ -1 & 1 & -(l_x + l_y) \end{pmatrix} \begin{pmatrix} v_x\\ v_y\\ \omega \end{pmatrix} \qquad\qquad (1.39)
 > ```
 >
 > ```math
-> \begin{pmatrix} v_x\\ v_y\\ \omega \end{pmatrix} = \frac r4 \begin{pmatrix} 1 & -1 & 1 & -1\\ -1 & -1 & 1 & 1\\ \frac{-1}{l_x + l_y} & \frac{-1}{l_x + l_y} & \frac{-1}{l_x + l_y} & \frac{-1}{l_x + l_y} \end{pmatrix} \begin{pmatrix}\omega_0\\ \omega_1\\ \omega_2\\ \omega_3\end{pmatrix} \tag{1.40}
+> \begin{pmatrix} v_x\\ v_y\\ \omega \end{pmatrix} = \frac r4 \begin{pmatrix} 1 & -1 & 1 & -1\\ -1 & -1 & 1 & 1\\ \frac{-1}{l_x + l_y} & \frac{-1}{l_x + l_y} & \frac{-1}{l_x + l_y} & \frac{-1}{l_x + l_y} \end{pmatrix} \begin{pmatrix}\omega_0\\ \omega_1\\ \omega_2\\ \omega_3\end{pmatrix} \qquad\qquad (1.40)
 > ```
 
 > **The right wheels count the other way round.** In the script, $`\omega_1`$ and $`\omega_3`$ are negative when the robot drives forward, as on a robot whose right motors are mounted mirrored. In the simulator every wheel is positive when it rolls forward. So $`w_\text{FR} = -\omega_1`$ and $`w_\text{RR} = -\omega_3`$.
