@@ -12,12 +12,12 @@ TODO E1a and E1b in `square_node.py`. Side length $`a = 1\,\mathrm{m}`$. Store t
 
 - **Differential drive.** Side: $`v = 0.2\,\mathrm{m/s}`$, $`\omega = 0`$, until
 
-  $$d = \sqrt{(x - x_s)^2 + (y - y_s)^2} \\;\ge\\; a . \tag{2}$$
+  $`\displaystyle d = \sqrt{(x - x_s)^2 + (y - y_s)^2} \;\ge\; a .`$&emsp;(2)
 
   Corner: $`v = 0`$, $`\omega = 0.5\,\mathrm{rad/s}`$, until $`\left|\operatorname{wrap}(\phi - \phi_s)\right| \ge \pi/2`$. Four sides, four corners.
 - **Mecanum drive.** The robot needs no corners. Drive the four sides with
 
-  $$(v_x, v_y) = (0.2, 0),\quad (0, 0.2),\quad (-0.2, 0),\quad (0, -0.2)\ \mathrm{m/s},$$
+  $`\displaystyle (v_x, v_y) = (0.2, 0),\quad (0, 0.2),\quad (-0.2, 0),\quad (0, -0.2)\ \mathrm{m/s},`$
 
   each until [eq. (2)](#e1-drive-a-square-by-odometry) holds.
 
@@ -35,12 +35,12 @@ Stop when $`\rho < 0.05\,\mathrm{m}`$.
 
 - **Differential drive.** Angle between the heading and the direction to the goal:
 
-  $$\alpha = \operatorname{wrap}\\!\big(\operatorname{atan2}(\Delta y, \Delta x) - \phi\big), \qquad v = k_\rho\\,\rho\cos\alpha, \qquad \omega = k_\alpha\\,\alpha, \tag{4}$$
+  $`\displaystyle \alpha = \operatorname{wrap}\!\big(\operatorname{atan2}(\Delta y, \Delta x) - \phi\big), \qquad v = k_\rho\,\rho\cos\alpha, \qquad \omega = k_\alpha\,\alpha,`$&emsp;(4)
 
   with $`k_\rho = 0.5\,\mathrm{s^{-1}}`$, $`k_\alpha = 1.5\,\mathrm{s^{-1}}`$ and $`v`$ limited to $`0.3\,\mathrm{m/s}`$. The factor $`\cos\alpha`$ slows the robot down while it still points away from the goal.
 - **Mecanum drive.** Rotate the error into the frame of the robot with $`\mathbf R^{-1} = \mathbf R^{\mathsf T}`$ (script 1.1.6) and drive straight at the goal:
 
-  $$\begin{pmatrix} e_x \\\\ e_y \end{pmatrix} = \mathbf R(\phi)^{\mathsf T} \begin{pmatrix} \Delta x \\\\ \Delta y \end{pmatrix}, \qquad v_x = k_\rho\\,e_x, \qquad v_y = k_\rho\\,e_y, \qquad \omega = 0 . \tag{5}$$
+  $`\displaystyle \begin{pmatrix} e_x \\ e_y \end{pmatrix} = \mathbf R(\phi)^{\mathsf T} \begin{pmatrix} \Delta x \\ \Delta y \end{pmatrix}, \qquad v_x = k_\rho\,e_x, \qquad v_y = k_\rho\,e_y, \qquad \omega = 0 .`$&emsp;(5)
 
   Limit $`\sqrt{v_x^2 + v_y^2}`$ to $`0.3\,\mathrm{m/s}`$ by scaling both components.
 
