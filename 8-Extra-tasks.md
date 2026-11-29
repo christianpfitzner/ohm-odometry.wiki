@@ -10,6 +10,22 @@ ros2 run ohm_odometry square_node.py
 
 TODO [E1a](https://github.com/christianpfitzner/ohm-odometry/blob/master/student/square_node.py#L61) and [E1b](https://github.com/christianpfitzner/ohm-odometry/blob/master/student/square_node.py#L70) in `square_node.py`. Side length $`a = 1\,\mathrm{m}`$. Store the pose $`(x_s, y_s, \phi_s)`$ at the start of every side and every corner.
 
+<details><summary>Placeholder E1a in <code>student/square_node.py</code></summary>
+
+```python
+d = 0.0             # TODO E1a: distance driven since self.start, handout eq. (2)
+```
+
+</details>
+
+<details><summary>Placeholder E1b in <code>student/square_node.py</code></summary>
+
+```python
+turned = 0.0            # TODO E1b: angle turned since self.start, use wrap()
+```
+
+</details>
+
 - **Differential drive.** Side: $`v = 0.2\,\mathrm{m/s}`$, $`\omega = 0`$, until
 
   $`\displaystyle d = \sqrt{(x - x_s)^2 + (y - y_s)^2} \;\ge\; a . \qquad\qquad (2)`$
@@ -25,7 +41,36 @@ How far from its start does the robot end, measured with the true pose? Where do
 
 ## E2: drive to a point
 
-TODO [E2a](https://github.com/christianpfitzner/ohm-odometry/blob/master/student/goto_node.py#L58), [E2b](https://github.com/christianpfitzner/ohm-odometry/blob/master/student/goto_node.py#L65) and [E2c](https://github.com/christianpfitzner/ohm-odometry/blob/master/student/goto_node.py#L70) in `goto_node.py`. Goal $`\mathbf g = (x_g, y_g)`$, here 2 m in front of and 1 m to the left of the start. Error in the hall:
+TODO [E2a](https://github.com/christianpfitzner/ohm-odometry/blob/master/student/goto_node.py#L58-L60), [E2b](https://github.com/christianpfitzner/ohm-odometry/blob/master/student/goto_node.py#L65-L67) and [E2c](https://github.com/christianpfitzner/ohm-odometry/blob/master/student/goto_node.py#L70-L71) in `goto_node.py`. Goal $`\mathbf g = (x_g, y_g)`$, here 2 m in front of and 1 m to the left of the start. Error in the hall:
+
+<details><summary>Placeholder E2a in <code>student/goto_node.py</code></summary>
+
+```python
+dx = 0.0                # TODO E2a: the error in the hall and its length rho, handout eq. (3)
+dy = 0.0
+rho = 0.0
+```
+
+</details>
+
+<details><summary>Placeholder E2b in <code>student/goto_node.py</code></summary>
+
+```python
+alpha = 0.0         # TODO E2b: angle to the goal, handout eq. (4)
+v = 0.0
+omega = 0.0
+```
+
+</details>
+
+<details><summary>Placeholder E2c in <code>student/goto_node.py</code></summary>
+
+```python
+e_x = 0.0               # TODO E2c: the error in the frame of the robot, handout eq. (5)
+e_y = 0.0
+```
+
+</details>
 
 ```math
 \Delta x = x_g - x, \qquad \Delta y = y_g - y, \qquad \rho = \sqrt{\Delta x^2 + \Delta y^2}. \qquad\qquad (3)

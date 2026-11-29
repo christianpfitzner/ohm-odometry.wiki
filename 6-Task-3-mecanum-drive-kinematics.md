@@ -30,13 +30,44 @@ TODO 1, the topic names, is the same as in task 1 (hints: `python3 hint.py mecan
 
 > **The right wheels count the other way round.** In the script, $`\omega_1`$ and $`\omega_3`$ are negative when the robot drives forward, as on a robot whose right motors are mounted mirrored. In the simulator every wheel is positive when it rolls forward. So $`w_\text{FR} = -\omega_1`$ and $`w_\text{RR} = -\omega_3`$.
 
-> ✏️ **TODO 2: inverse kinematics** &nbsp; 📄 [`student/mecanum_drive_node.py`, line 41](https://github.com/christianpfitzner/ohm-odometry/blob/master/student/mecanum_drive_node.py#L41) &nbsp; 💡 `python3 hint.py mecanum 2`
+> ✏️ **TODO 2: inverse kinematics** &nbsp; 📄 [`student/mecanum_drive_node.py`, lines 34–44](https://github.com/christianpfitzner/ohm-odometry/blob/master/student/mecanum_drive_node.py#L34-L44) &nbsp; 💡 `python3 hint.py mecanum 2`
 >
 > `inverse_kinematics(vx, vy, omega)` with (1.39) and the note above. The line for the front left wheel is already there.
+>
+> <details><summary>Placeholder mecanum 2 in <code>student/mecanum_drive_node.py</code></summary>
+>
+> ```python
+> def inverse_kinematics(vx, vy, omega):
+>     """TODO 2: robot speed (vx, vy in m/s, omega in rad/s) -> four wheel speeds in rad/s.
+>
+>     Script (1.39). Careful: the simulator counts every wheel positive when it rolls forward,
+>     the script counts the right wheels (omega_1, omega_3) the other way round (handout, task 3).
+>     """
+>     w_fl = (vx - vy - A * omega) / R           # given: row omega_0 of (1.39)
+>     w_fr = 0.0
+>     w_rl = 0.0
+>     w_rr = 0.0
+>     return w_fl, w_fr, w_rl, w_rr
+> ```
+>
+> </details>
 
-> ✏️ **TODO 3: forward kinematics** &nbsp; 📄 [`student/mecanum_drive_node.py`, line 49](https://github.com/christianpfitzner/ohm-odometry/blob/master/student/mecanum_drive_node.py#L49) &nbsp; 💡 `python3 hint.py mecanum 3`
+> ✏️ **TODO 3: forward kinematics** &nbsp; 📄 [`student/mecanum_drive_node.py`, lines 47–52](https://github.com/christianpfitzner/ohm-odometry/blob/master/student/mecanum_drive_node.py#L47-L52) &nbsp; 💡 `python3 hint.py mecanum 3`
 >
 > `forward_kinematics(w_fl, w_fr, w_rl, w_rr)` with (1.40). Use $`\omega_1 = -w_\text{FR}`$ and $`\omega_3 = -w_\text{RR}`$.
+>
+> <details><summary>Placeholder mecanum 3 in <code>student/mecanum_drive_node.py</code></summary>
+>
+> ```python
+> def forward_kinematics(w_fl, w_fr, w_rl, w_rr):
+>     """TODO 3: four wheel speeds in rad/s -> robot speed (vx, vy, omega). Script (1.40), same signs."""
+>     vx = 0.0
+>     vy = 0.0
+>     omega = 0.0
+>     return vx, vy, omega
+> ```
+>
+> </details>
 
 > **✅ Checkpoint**
 >

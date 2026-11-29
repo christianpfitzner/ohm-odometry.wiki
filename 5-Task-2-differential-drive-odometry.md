@@ -22,9 +22,19 @@ Each encoder message is one step of $`\Delta t`$ seconds. Your forward kinematic
 > \Delta s = 2r\sin\!\Big(\frac{\Delta\phi}{2}\Big), \qquad \Delta x = \Delta s\cos\!\Big(\frac{\Delta\phi}{2} + \phi_0\Big), \qquad \Delta y = \Delta s\sin\!\Big(\frac{\Delta\phi}{2} + \phi_0\Big). \qquad\qquad (1.29)
 > ```
 
-> ✏️ **TODO 4: odometry step** &nbsp; 📄 [`student/diff_drive_node.py`, line 46](https://github.com/christianpfitzner/ohm-odometry/blob/master/student/diff_drive_node.py#L46) &nbsp; 💡 `python3 hint.py diff 4`
+> ✏️ **TODO 4: odometry step** &nbsp; 📄 [`student/diff_drive_node.py`, lines 45–47](https://github.com/christianpfitzner/ohm-odometry/blob/master/student/diff_drive_node.py#L45-L47) &nbsp; 💡 `python3 hint.py diff 4`
 >
 > `odometry_step(x, y, phi, v, omega, dt)` with (1.27) to (1.29). In the function you have $`v`$ and $`\omega`$, so $`\Delta s_k = v\,\Delta t`$, $`\Delta\phi = \omega\,\Delta t`$ and $`r = \Delta s_k / \Delta\phi`$.
+>
+> <details><summary>Placeholder diff 4 in <code>student/diff_drive_node.py</code></summary>
+>
+> ```python
+> def odometry_step(x, y, phi, v, omega, dt):
+>     """TODO 4: the pose (x, y, phi) after driving dt seconds with (v, omega). Script (1.27)-(1.29)."""
+>     return x, y, phi
+> ```
+>
+> </details>
 
 > When the robot drives straight, $`\Delta\phi = 0`$ and the radius is infinite: Python divides by zero. What is $`\Delta s`$ in that case? Handle it with an `if`.
 
