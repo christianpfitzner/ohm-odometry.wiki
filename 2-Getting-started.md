@@ -20,7 +20,7 @@ colcon build --symlink-install --packages-select mecanum_lab_interfaces mecanum_
 source install/setup.bash
 ```
 
-You do not need to build again after a change to your node. Just start it again.
+You do not need to build again after a change to your node. Start it again.
 
 **Two ways to start the simulator.**
 
@@ -39,7 +39,7 @@ ros2 run ohm_odometry diff_drive_node.py
 python3 hint.py diff 2
 ```
 
-`diff 1` to `diff 4` are the TODOs of `diff_drive_node.py`, `mecanum 1` to `mecanum 4` those of `mecanum_drive_node.py`, `E1a` to `E2c` those of the extra tasks. `python3 hint.py` alone shows the hints you have opened. A new hint opens only after you have tried the TODO yourself, and not within 5 minutes of the one before.
+`diff 1` to `diff 4` are the TODOs of `diff_drive_node.py`, `mecanum 1` to `mecanum 4` those of `mecanum_drive_node.py`, `E1a` to `E2c` those of the extra tasks. `python3 hint.py` alone shows the hints you have opened. The first hint of a TODO opens at once, the next one only after a try of your own and five minutes after the previous one.
 
 **What the node does.** 50 times per second the simulator sends the wheel encoders. For each message the node computes the wheel speeds, calls your forward kinematics and your odometry step, and publishes the new pose. The simulator draws it as a green outline of the robot, with a line for the heading and a green line for the path. Also 50 times per second, the node takes the last keyboard command, calls your inverse kinematics and publishes the wheel speeds.
 
